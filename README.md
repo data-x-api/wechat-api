@@ -191,4 +191,4 @@ No platform account, cookie or QR login. Paid per call from $0.015; errors are n
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 f063a443a14d701d、价格版本 73；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 8de67855f8801344、价格版本 77；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
