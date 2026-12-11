@@ -124,6 +124,7 @@ curl -G "https://api.dataxapi.com/v1/wechat_mp/accounts/articles/list" \
 |---|---|---|
 | [quickstart.py](examples/quickstart.py) | 给一个公众号名字，取它最近的文章，存成 CSV（发布时间、标题、链接、头条还是次条） | `cd examples && python3 quickstart.py 36氪` |
 | [article_stats_csv.py](examples/article_stats_csv.py) | 一批文章链接，导出阅读、点赞、推荐、分享、收藏、评论数 | `cd examples && python3 article_stats_csv.py links.txt` |
+| [weekly_report.py](examples/weekly_report.py) | 公众号增量周报：一批号上次运行以来的新文章和阅读数，设成每周定时跑（每轮花费、定时和停止见 [weekly_report.md](examples/weekly_report.md)） | `cd examples && python3 weekly_report.py accounts.txt` |
 
 更完整的小工具：
 
@@ -191,4 +192,4 @@ No platform account, cookie or QR login. Paid per call from $0.015; errors are n
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 0440afb9812c0ce9、价格版本 82；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 d3786b1319213c5f、价格版本 91；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
