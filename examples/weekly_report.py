@@ -67,6 +67,10 @@ def moment(value: str | None) -> datetime | None:
     return datetime.fromisoformat(value.replace("Z", "+00:00")) if value else None
 
 
+def key(article: dict) -> str:
+    return article.get("id") or article.get("url") or ""
+
+
 def new_articles(run: Run, account_id: str, since: datetime, max_pages: int) -> tuple[list[dict], str | None]:
     """从新到旧翻页，翻到比 since 早的文章就停。第二个值：没翻到头时说为什么停。"""
     found, cursor = [], None
@@ -78,7 +82,8 @@ def new_articles(run: Run, account_id: str, since: datetime, max_pages: int) -> 
                 raise
             return found, "到了本轮花费上限，调高 --max-spend"
         items = answer["data"]["items"]
-        found += [i for i in items if (moment(i.get("published_at")) or since) > since]
+        have = {key(i) for i in found}
+        found += [i for i in items if (moment(i.get("published_at")) or since) > since and key(i) not in have]
         cursor = (answer.get("page") or {}).get("next_cursor")
         if not cursor or not items or (moment(items[-1].get("published_at")) or since) <= since:
             return found, None
@@ -129,7 +134,9 @@ def main() -> None:
     accounts = [l.strip() for l in Path(args.accounts).read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]
     out = Path(args.out_dir)
     state_file = out / "state.json"
-    state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {"ids": {}, "since": {}}
+    state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {}
+    for part in ("ids", "since", "seen"):  # seen：没补完的号已经报过的文章编号
+        state.setdefault(part, {})
     lookups = sum(1 for a in accounts if not a.startswith("gh_") and a not in state["ids"])
     print(f"{len(accounts)} 个号：文章列表每号每页 ${PRICE}（发得多的号会翻页，最多 {args.max_pages} 页），"
           + ("" if args.no_metrics else f"每篇新文章读数 ${PRICE}，")
@@ -157,13 +164,18 @@ def main() -> None:
         except ApiError as error:
             notes.append(f"{account}：没取到，{error}。下次运行会从上次取到的时间接着取")
             continue
-        state["since"][account] = started.isoformat()  # 这个号取完了，下次从这里接着取
-        if not articles:
-            notes.append(f"{account}：{since.astimezone(BEIJING):%m-%d %H:%M} 以来没有新文章")
-        if cut:
+        seen = set(state["seen"].get(account, []))
+        fresh = [a for a in articles if key(a) not in seen]  # 上一轮报过的不再列、不再取读数
+        if cut:  # 没翻到头：起点不动，下一轮把更早的补上，这轮报过的记下来跳过
+            state["seen"][account] = sorted(seen | {key(a) for a in articles})
             earliest = min(moment(a["published_at"]) for a in articles).astimezone(BEIJING)
-            notes.append(f"{account}：只取到 {earliest:%m-%d %H:%M} 以后的 {len(articles)} 篇，更早的没取（{cut}）")
-        for item in articles:
+            notes.append(f"{account}：只取到 {earliest:%m-%d %H:%M} 以后的，更早的下一轮接着补（{cut}）")
+        else:
+            state["since"][account] = started.isoformat()  # 这个号取完了，下次从这里接着取
+            state["seen"].pop(account, None)
+        if not fresh and not cut:
+            notes.append(f"{account}：{since.astimezone(BEIJING):%m-%d %H:%M} 以来没有新文章")
+        for item in fresh:
             position = (item.get("ext") or {}).get("position")
             rows.append({
                 "公众号": account,
