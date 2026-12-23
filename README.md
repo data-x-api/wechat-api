@@ -2,7 +2,7 @@
 
 **公众号文章 API · 公众号历史文章 · 公众号阅读数 · 公众号评论 · 视频号数据 · 视频号作品和评论 · 微信搜一搜 · 微信指数**
 
-这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-wechat-api) 的微信接口说明和能直接跑的脚本：33 个接口，一把 Key，按次付费，$0.015 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-wechat-api) 的微信接口说明和能直接跑的脚本：34 个接口，一把 Key，按次付费，$0.015 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：试用最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-wechat-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) · [接进 AI（MCP）](#接进-aimcp) · [English](#english)
 
@@ -23,7 +23,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | [微信视频号用户作品](https://dataxapi.com/zh/apis/wechat_channels/users/videos/list/?ref=gh-wechat-api) | 按视频号账号编号取一页它发布的视频，从新到旧：文案、发布时间、点赞、评论、转发、收藏数、视频时长。 | $0.02 一次 |
 | [微信视频号账号搜索](https://dataxapi.com/zh/apis/wechat_channels/users/search/?ref=gh-wechat-api) | 按名称找视频号账号：名称要一字不差，同名的都返回。给账号编号、名称、简介、头像、是否认证和认证信息；账号编号可以传给视频号的资料、作品列表、直播回放等接口。 | $0.06 一次 |
 
-## 全部 33 个接口
+## 全部 34 个接口
 
 ### 公众号
 
@@ -68,6 +68,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | [微信指数](https://dataxapi.com/zh/apis/wechat/index/keywords/history/?ref=gh-wechat-api) | 按关键词取它最近 30 天的微信指数，一天一个数。微信指数是微信综合搜索、文章、朋友圈等算出的热度分，不是搜索次数，不能和抖音、小红书的指数比；日期是中国时间（UTC+8）的自然日。 | $0.1 一次 | `wechat.index.keywords.history` |
 | [微信搜一搜推荐词](https://dataxapi.com/zh/apis/wechat/keywords/related/?ref=gh-wechat-api) | 按关键词取微信搜一搜在搜索框里给的联想推荐词，按搜一搜列出的顺序排，一次约 10 个。只有词和名次，没有指数。 | $0.1 一次 | `wechat.keywords.related` |
 | [微信小程序搜索](https://dataxapi.com/zh/apis/wechat/miniprograms/search/?ref=gh-wechat-api) | 按搜索词在微信搜一搜里找小程序，取第一页（约 25 个）：名称、简介、图标、原始编号和 AppID、主体名称和是否认证、平台显示的最近使用人数、是否小游戏。 | $0.1 一次 | `wechat.miniprograms.search` |
+| [微信搜一搜 AI 回答（测试中）](https://dataxapi.com/zh/apis/wechat/ai_search/get/?ref=gh-wechat-api) | 取微信搜一搜的 AI 回答、引用来源和推荐追问。实测慢时约 43 分钟，请单独查询。可选整屏截图或仅提到品牌时截图。用登录账号采集，回答可能受账号习惯影响。 | $0.25356 一次 | `wechat.ai_search.get` |
 
 ### 备用版：原接口取不到时改调
 
@@ -192,4 +193,4 @@ No platform account, cookie or QR login. Paid per call from $0.015; errors are n
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 ade5a521af1ab953、价格版本 118；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 973ccc0e2a65106f、价格版本 120；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
