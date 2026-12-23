@@ -30,7 +30,7 @@ class Api:
         self.source = source
         self.calls, self.charged = 0, Decimal(0)
 
-    def call(self, endpoint: str, **params) -> dict:
+    def call(self, endpoint: str, *, max_price: str | None = None, **params) -> dict:
         params = {k: v for k, v in params.items() if v not in (None, "", [])}
         url = BASE + endpoint.replace(".", "/")
         headers = {
@@ -39,6 +39,8 @@ class Api:
             "User-Agent": self.source,
             "Idempotency-Key": str(uuid.uuid4()),  # 重试时用同一个，保证最多扣一次
         }
+        if max_price is not None:
+            headers["X-Max-Price"] = max_price  # 这次可能超过它就拒绝执行，不扣费
         if LIST_PARAMS & params.keys():
             request = Request(url, data=json.dumps(params).encode(), headers={**headers, "Content-Type": "application/json"}, method="POST")
         else:
