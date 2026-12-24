@@ -59,14 +59,14 @@ class Api:
                 pass
         return Decimal(str(amount or 0))
 
-    def call(self, endpoint: str, *, max_price: str | None = None, **params) -> dict:
+    def call(self, endpoint: str, *, max_price: str | None = None, idempotency_key: str | None = None, **params) -> dict:
         params = {k: v for k, v in params.items() if v not in (None, "", [])}
         url = BASE + endpoint.replace(".", "/")
         headers = {
             "Authorization": f"Bearer {self.key}",
             "X-Source": self.source,
             "User-Agent": self.source,
-            "Idempotency-Key": str(uuid.uuid4()),  # 重试时用同一个，保证最多扣一次
+            "Idempotency-Key": idempotency_key or str(uuid.uuid4()),  # 重试时用同一个，保证最多扣一次；自己给一个，中断后重跑也只扣一次
         }
         if max_price is not None:
             headers["X-Max-Price"] = max_price  # 这次可能超过它就拒绝执行，不扣费
