@@ -131,6 +131,7 @@ curl -G "https://api.dataxapi.com/v1/wechat_mp/accounts/articles/list" \
 
 - [data-x-api/wechat-article-export](https://github.com/data-x-api/wechat-article-export)：公众号历史文章批量导出成 Markdown 和 CSV，带全文
 - [data-x-api/wechat-rss](https://github.com/data-x-api/wechat-rss)：把公众号变成 RSS 订阅
+- [data-x-api/social-media-monitor](https://github.com/data-x-api/social-media-monitor)：每天自动盯公众号账号和关键词，有新文章推到飞书、企业微信、钉钉
 
 ## 接进 AI（MCP）
 
@@ -322,4 +323,4 @@ WeChat shows only "100k+" (10万+) above that point. It is recorded as 100001, a
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 3e91a9267e4d952f、价格版本 133；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 d69fbdc8cca29173、价格版本 141；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
