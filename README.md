@@ -324,4 +324,4 @@ WeChat shows only "100k+" (10万+) above that point. It is recorded as 100001, a
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 4e34a985f1009b3f、价格版本 144；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 f0fd0221c62c6da0、价格版本 149；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>

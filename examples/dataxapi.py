@@ -15,15 +15,25 @@ from decimal import Decimal
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-BASE = os.environ.get("DATAXAPI_API_BASE", "https://api.dataxapi.com").rstrip("/") + "/v1/"
+BASE = "https://api.dataxapi.com/v1/"
 EN = "--english" in sys.argv[1:]  # 脚本加了 --english，屏幕输出和表头就用英文
 LIST_PARAMS = {"ids", "keywords"}  # 带这两个参数时用 POST 和 JSON 请求体
 
 
 def say(zh: str, en: str) -> str:
     return en if EN else zh
+
+
+class Stay(HTTPRedirectHandler):
+    """不跟跳转：urllib 跳到别的域名也会带着 Key。"""
+
+    def redirect_request(self, *_):
+        return None
+
+
+urlopen = build_opener(Stay).open
 
 
 class ApiError(Exception):
