@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import uuid
@@ -99,6 +100,11 @@ class Api:
                     raise ApiError(say(f"没收到完整回答：{error}。这一次扣没扣，在控制台的用量里看", f"no complete answer received: {error}. Whether it was charged is in your console, under usage")) from error
             time.sleep(wait)
         raise AssertionError
+
+
+def cell(value):
+    """写进表格的一格。= + - @ 开头的文字（前面有空格也算），Excel 会当公式算，前面加个单引号；数字照旧。"""
+    return "'" + value if isinstance(value, str) and re.match(r"\s*(?![+-]\d+(\.\d+)?$)[=+\-@＝＋－＠]", value) else value
 
 
 def need_key(sign_up: str) -> None:

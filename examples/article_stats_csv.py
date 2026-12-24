@@ -16,7 +16,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-from dataxapi import Api, ApiError, need_key
+from dataxapi import Api, ApiError, cell, need_key
 
 SOURCE = "gh-wechat-api"
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
@@ -43,7 +43,7 @@ def main() -> None:
         writer = csv.DictWriter(f, fieldnames=COLUMNS)
         writer.writeheader()
         for n, link in enumerate(links, 1):
-            row = {"链接": link}
+            row = {"链接": cell(link)}
             try:
                 item = api.call("wechat_mp.articles.metrics", url=link, view="full")["data"]["item"]  # full 才带推荐数，价格一样
                 m = item.get("metrics") or {}

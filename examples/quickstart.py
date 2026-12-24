@@ -17,7 +17,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-from dataxapi import Api, ApiError, need_key
+from dataxapi import Api, ApiError, cell, need_key
 
 SOURCE = "gh-wechat-api"
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
@@ -79,7 +79,7 @@ def main() -> None:
     with Path(args.out).open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=COLUMNS)
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({k: cell(v) for k, v in row.items()} for row in rows)
     print(f"写好 {args.out}：{len(rows)} 篇，调用 {api.calls} 次，实际花费 ${api.charged}。")
 
 

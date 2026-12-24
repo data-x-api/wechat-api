@@ -20,7 +20,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
-from dataxapi import Api, ApiError, need_key
+from dataxapi import Api, ApiError, cell, need_key
 
 SOURCE = "recipe-wechat-weekly"
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
@@ -201,7 +201,7 @@ def main() -> None:
     with (out / f"{name}.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=COLUMNS)
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({k: cell(v) for k, v in row.items()} for row in rows)
     (out / f"{name}.md").write_text(markdown(rows, notes, started, run), encoding="utf-8")
     state_file.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"写好 {out / (name + '.md')} 和 {out / (name + '.csv')}：{len(rows)} 篇新文章，调用 {run.api.calls} 次，实际花费 ${run.api.charged}。")
