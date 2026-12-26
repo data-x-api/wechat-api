@@ -52,6 +52,25 @@ print(result["meta"]["billing"]["amount"])
 | [article_stats_csv.py](examples/article_stats_csv.py) | 一批文章链接，导出阅读、点赞、推荐、分享、收藏、评论数 | `cd examples && python3 article_stats_csv.py links.txt` |
 | [weekly_report.py](examples/weekly_report.py) | 公众号增量周报：一批号上次运行以来的新文章和阅读数，设成每周定时跑（每轮花费、定时和停止见 [weekly_report.md](examples/weekly_report.md)） | `cd examples && python3 weekly_report.py accounts.txt` |
 
+## 两个公众号做一份行业周报，怎么只读选中的文章？
+
+2026-12-26 用 DataXAPI 从两个已知公众号原始编号开始，各取一页公开目录（`wechat_mp.accounts.articles.list`，2 × $0.02）。近七天列出 41 + 10 篇，编辑选两篇后才按原链取正文（`wechat_mp.articles.get`，2 × $0.02），各写一句摘要，导出带原链的 CSV。实扣 $0.08，每轮最多 $0.08，只看目录 $0.04。
+
+两篇都来自第一份目录。按正文手写摘要，保留发布时间和原链。下表用代号替换标题和链接。未查阅读数，AI 费用另计。
+
+| 日期 UTC | 选稿 | 一句摘要 | 原链 |
+| --- | --- | --- | --- |
+| 12-25 | A | 报道介绍了研究团队如何在智能体执行任务时识别越权操作。 | 链接 A |
+| 12-22 | B | 一家离子阱量子计算企业已交付整机，新一轮资金将用于扩大整机规模和研发核心部件。 | 链接 B |
+
+准备 Python 3.9+，设置环境变量 `DATAXAPI_API_KEY`。首次执行 `git clone https://github.com/data-x-api/wechat-api.git`，进入 `wechat-api` 目录。去掉 `--yes` 只看预算。
+
+脚本只收 `gh_` 开头的编号，在 `accounts.txt` 放两个不同的编号，每行一个。在交互式终端看过目录后输入一至两个序号，用空格隔开，再读正文填摘要。直接回车只看目录。下周自己用原名单重跑。高频号一页可能盖不完七天，不适合做全量归档。
+
+`python3 examples/editor_week.py accounts.txt --yes`
+
+AI 助手请直接调接口，跳过交互脚本。可以直接问 AI “用 DataXAPI 各列这两个公众号近七天首页的文章，等我选最多两篇再读全文，每篇一句摘要，附日期和原链。接口费不超过 $0.08。”
+
 ## 真实返回长什么样
 
 2026-12-25 真跑的一次微信公众号文章列表（`wechat_mp.accounts.articles.list`，`id=gh_240fbf8b33e4`），返回 40 条，花了 $0.02。其中几条：

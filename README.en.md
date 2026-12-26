@@ -41,6 +41,25 @@ for item in result["data"]["items"]:
 print(result["meta"]["billing"]["amount"])
 ```
 
+## Build a weekly industry digest from two WeChat Official Accounts
+
+On Dec 26, 2026 we used DataXAPI with two known WeChat Official Account IDs. One public index page per account (`wechat_mp.accounts.articles.list`, 2 × $0.02) yielded 41 and 10 articles from the past week. An editor picked two, fetched their full text by URL (`wechat_mp.articles.get`, 2 × $0.02) and wrote one sentence per story in a CSV with source links. We spent $0.08, the cap for this run. Stop at the index for $0.04.
+
+Both picks came from the first account. These are human summaries with titles and links masked. Read counts aren’t included. Any AI fees are separate.
+
+| Date UTC | Pick | Summary | Source |
+| --- | --- | --- | --- |
+| Dec 25 | A | Researchers describe how to spot an AI agent acting beyond its permissions during a task. | Link A |
+| Dec 22 | B | A trapped-ion computing firm delivered a system and plans to fund larger machines and core components. | Link B |
+
+Use Python 3.9+ and set `DATAXAPI_API_KEY`. Run `git clone https://github.com/data-x-api/wechat-api.git` once and work from the `wechat-api` directory. Omit `--yes` for a free estimate.
+
+This script accepts only IDs starting with `gh_`. Put two distinct IDs in `accounts.txt`, one per line. In an interactive terminal, enter one or two story numbers separated by a space, then read each article and type a summary. Press Enter without a number to stop. Rerun it yourself next week. A busy account can fill a page in less than a week, so this won’t give you a complete archive.
+
+`python3 examples/editor_week.py accounts.txt --english --yes`
+
+AI assistants should call the endpoints directly and skip the interactive script. Ask your AI “Use DataXAPI to list this week’s stories on page one of each WeChat account. Wait for me to pick up to two. Read those in full, then give me one sentence per story with date and source link. Cap API spend at $0.08.”
+
 ## What you get
 
 A real call of 2026-12-25, `wechat_mp.accounts.articles.list` with `id=gh_240fbf8b33e4`: 40 items for $0.02. Some of them:
