@@ -175,25 +175,25 @@ WeChat shows only "100k+" (10万+) above that point. It is recorded as 100001, a
 
 ### How do I collect WeChat Official Account data? Past articles, reads and comments in bulk
 
-4 ways: your own account's numbers are in the Official Account back end's analytics, and the official interface also serves only the accounts you run; other people's articles can be copied by hand, exported with an open-source tool, or read in bulk through a data API. With DataXAPI a page of about 10 of an account's past articles is $0.02, and an article's reads, likes, ‘wows’ and shares $0.02, with no WeChat or Official Account of yours.
+4 ways: your own account's numbers are in the Official Account back end's analytics, and the official interface also serves only the accounts you run; other people's articles can be copied by hand, exported with an open-source tool, or read in bulk through a data API. With DataXAPI a page of about 10 of an account's past articles is $0.02, and an article's reads, likes, ‘wows’ and shares $0.02, with no WeChat or Official Account of yours. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/how-to-collect-wechat-official-account-data/?ref=gh-wechat-api
 
 ### Which APIs get WeChat Official Account data: past articles, full text, reads, comments?
 
-All of them. WeChat's own interface only manages an account you run. DataXAPI has Official Account endpoints that read any public account on one key: past articles, full text, reads and likes, comments and replies, the account and who is behind it.
+All of them. WeChat's own interface only manages an account you run. DataXAPI has Official Account endpoints that read any public account on one key: past articles, full text, reads and likes, comments and replies, the account and who is behind it. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/wechat-official-account-data-apis/?ref=gh-wechat-api
 
 ### Is there an API for a WeChat article's read count? Reads, likes, recommends and shares by its link
 
-1 call an article: wechat_mp.articles.metrics takes the article's long link and gives its reads, likes, recommends, shares, saves and comments as they are now, at $0.02 an article; it works on anyone's account, with no login.
+1 call an article: wechat_mp.articles.metrics takes the article's long link and gives its reads, likes, recommends, shares, saves and comments as they are now, at $0.02 an article; it works on anyone's account, with no login. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/wechat-article-read-count-api/?ref=gh-wechat-api
 
 ### WeChat MCP server: Official Accounts and Channels in Claude and Cursor
 
-DataXAPI's MCP server has 10 Official Account, 10+ Channels and 7 WeChat Search endpoints: articles in full with their reads and comments, Channels videos and comments, and WeChat Search results. In Claude, Cursor or ChatGPT you ask in a sentence, with no WeChat account of yours, from $0.02 a call.
+DataXAPI's MCP server has 10 Official Account, 10+ Channels and 7 WeChat Search endpoints: articles in full with their reads and comments, Channels videos and comments, and WeChat Search results. In Claude, Cursor or ChatGPT you ask in a sentence, with no WeChat account of yours, from $0.02 a call. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/wechat-mcp/?ref=gh-wechat-api
 
@@ -222,4 +222,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 2ab257e9aaf88344, price book 161; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog bcc5f20474afd972, price book 169; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
