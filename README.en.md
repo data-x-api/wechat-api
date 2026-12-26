@@ -41,6 +41,8 @@ for item in result["data"]["items"]:
 print(result["meta"]["billing"]["amount"])
 ```
 
+Track multiple WeChat Official Accounts in [Google Sheets](examples/google-sheets/README.en.md). Paste your list, set a start date and a budget per run, then append new articles. Each update shows the cost and which accounts still need checking.
+
 ## Build a weekly industry digest from two WeChat Official Accounts
 
 On Dec 26, 2026 we used DataXAPI with two known WeChat Official Account IDs. One public index page per account (`wechat_mp.accounts.articles.list`, 2 × $0.02) yielded 41 and 10 articles from the past week. An editor picked two, fetched their full text by URL (`wechat_mp.articles.get`, 2 × $0.02) and wrote one sentence per story in a CSV with source links. We spent $0.08, the cap for this run. Stop at the index for $0.04.

@@ -52,6 +52,8 @@ print(result["meta"]["billing"]["amount"])
 | [article_stats_csv.py](examples/article_stats_csv.py) | 一批文章链接，导出阅读、点赞、推荐、分享、收藏、评论数 | `cd examples && python3 article_stats_csv.py links.txt` |
 | [weekly_report.py](examples/weekly_report.py) | 公众号增量周报：一批号上次运行以来的新文章和阅读数，设成每周定时跑（每轮花费、定时和停止见 [weekly_report.md](examples/weekly_report.md)） | `cd examples && python3 weekly_report.py accounts.txt` |
 
+不写代码也可以用 [Google 表格追踪多个公众号](examples/google-sheets/)。填起始日和单次预算，粘一列公众号，每次只追加新文章。表头列出新增篇数、没接上的号和花费。
+
 ## 两个公众号做一份行业周报，怎么只读选中的文章？
 
 2026-12-26 用 DataXAPI 从两个已知公众号原始编号开始，各取一页公开目录（`wechat_mp.accounts.articles.list`，2 × $0.02）。近七天列出 41 + 10 篇，编辑选两篇后才按原链取正文（`wechat_mp.articles.get`，2 × $0.02），各写一句摘要，导出带原链的 CSV。实扣 $0.08，每轮最多 $0.08，只看目录 $0.04。
