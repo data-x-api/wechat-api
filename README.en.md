@@ -17,6 +17,15 @@ The WeChat API from DataXAPI reads WeChat Official Account articles with their r
 | Find an account by name | [`wechat.accounts.search`](https://dataxapi.com/apis/wechat/accounts/search/?ref=gh-wechat-api) | $0.02 a call |  |
 | Videos of a Channels account | [`wechat_channels.users.videos.list`](https://dataxapi.com/apis/wechat_channels/users/videos/list/?ref=gh-wechat-api) | $0.02 a call | [Read](https://dataxapi.com/guides/wechat-channels-user-videos/) |
 
+## No code: export free on the site
+
+Open the page, paste a link and save the CSV. **No sign-up**, free, with a daily limit:
+
+- [WeChat Official Account article export](https://dataxapi.com/tools/wechat-article-export/?ref=gh-wechat-api): type the account's name, the latest 10
+- [WeChat Channels comment export](https://dataxapi.com/tools/wechat-channels-comment-export/?ref=gh-wechat-api): the first 30
+
+To export while you browse, use the [browser extension](https://dataxapi.com/tools/browser-extension/?ref=gh-wechat-api): one click saves comments, posts and search results to Excel, pay per use past the free part.
+
 ## Quick start
 
 [Create a key](https://dataxapi.com/signin/?button=gh-wechat-api), put it in `DATAXAPI_API_KEY`, then:
@@ -224,4 +233,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 974cce55a7e1570e, price book 184; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog a9552af8358abaeb, price book 186; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
