@@ -252,6 +252,7 @@ DataXAPI 的 MCP 服务能读公众号文章全文、阅读数、评论，视频
 - [hot-search-archive](https://github.com/data-x-api/hot-search-archive)：微博热搜历史，连同抖音、知乎、B 站、快手的热榜：每天存档，可以直接下载
 - [xiaohongshu-mcp-no-login](https://github.com/data-x-api/xiaohongshu-mcp-no-login)：不用登录的小红书 MCP
 - [wechat-mcp-no-login](https://github.com/data-x-api/wechat-mcp-no-login)：不用扫码的公众号 MCP
+- [wechat-channels-videos-export](https://github.com/data-x-api/wechat-channels-videos-export)：给名字或一条作品链接，导出一个视频号的全部作品，可补逐字稿、存视频
 - 其他平台的接口：[抖音](https://github.com/data-x-api/douyin-api)、[小红书](https://github.com/data-x-api/xiaohongshu-api)、[视频号](https://github.com/data-x-api/wechat-channels-api)、[微博](https://github.com/data-x-api/weibo-api)、[B站](https://github.com/data-x-api/bilibili-api)、[知乎](https://github.com/data-x-api/zhihu-api)、[快手](https://github.com/data-x-api/kuaishou-api)、[AI 回答](https://github.com/data-x-api/ai-answers-api)、[电商](https://github.com/data-x-api/ecommerce-data-api)、[TikTok](https://github.com/data-x-api/tiktok-api)、[X（推特）](https://github.com/data-x-api/x-twitter-api)、[YouTube](https://github.com/data-x-api/youtube-api)、[Reddit](https://github.com/data-x-api/reddit-api)、[Instagram](https://github.com/data-x-api/instagram-api)、[广告库](https://github.com/data-x-api/ad-library-api)
 - [全部教程和问答](https://github.com/data-x-api/dataxapi/tree/main/docs/zh)
 
@@ -259,4 +260,4 @@ DataXAPI 的 MCP 服务能读公众号文章全文、阅读数、评论，视频
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 1c94505808e40aac、价格版本 190；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 9194569bbaff070c、价格版本 191；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>

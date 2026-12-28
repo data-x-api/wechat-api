@@ -226,6 +226,7 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 - [wechat-mcp-no-login](https://github.com/data-x-api/wechat-mcp-no-login): a WeChat Official Accounts MCP server that needs no login
 - [wechat-article-export](https://github.com/data-x-api/wechat-article-export): export WeChat Official Account articles to Markdown and CSV
 - [wechat-rss](https://github.com/data-x-api/wechat-rss): WeChat Official Accounts as RSS feeds
+- [wechat-channels-videos-export](https://github.com/data-x-api/wechat-channels-videos-export): every video of a WeChat Channels account to CSV, with transcripts and video files
 - Other platforms: [Douyin](https://github.com/data-x-api/douyin-api), [Xiaohongshu (RedNote)](https://github.com/data-x-api/xiaohongshu-api), [WeChat Channels](https://github.com/data-x-api/wechat-channels-api), [Weibo](https://github.com/data-x-api/weibo-api), [Bilibili](https://github.com/data-x-api/bilibili-api), [Zhihu](https://github.com/data-x-api/zhihu-api), [Kuaishou](https://github.com/data-x-api/kuaishou-api), [AI answers](https://github.com/data-x-api/ai-answers-api), [E-commerce](https://github.com/data-x-api/ecommerce-data-api), [TikTok](https://github.com/data-x-api/tiktok-api), [X (Twitter)](https://github.com/data-x-api/x-twitter-api), [YouTube](https://github.com/data-x-api/youtube-api), [Reddit](https://github.com/data-x-api/reddit-api), [Instagram](https://github.com/data-x-api/instagram-api), [Ad libraries](https://github.com/data-x-api/ad-library-api)
 - [Guides and every endpoint's page](https://github.com/data-x-api/dataxapi)
 
@@ -233,4 +234,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 1c94505808e40aac, price book 190; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 9194569bbaff070c, price book 191; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
