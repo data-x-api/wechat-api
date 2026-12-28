@@ -233,4 +233,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog a9552af8358abaeb, price book 186; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 1c94505808e40aac, price book 190; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
