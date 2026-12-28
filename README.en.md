@@ -4,7 +4,7 @@ English | [简体中文](README.md)
 
 The WeChat API from DataXAPI reads WeChat Official Account articles with their reads, likes and comments, Channels (视频号) videos and accounts, WeChat Search and the WeChat Index as JSON. There are 34 endpoints from $0.015 a call, and you need no WeChat account, QR login or cookie. Errors are not charged.
 
-[Get a key](https://dataxapi.com/signin/?button=gh-wechat-api) ($0.10 of free trial credit, up to 6 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-wechat-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-wechat-api) · [Use it from an AI (MCP)](#use-it-in-claude-cursor-or-chatgpt-mcp)
+[Get a key](https://dataxapi.com/signin/?button=gh-wechat-api) ($0.10 of free trial credit, up to 6 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-wechat-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-wechat-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
 ## What you can do
 
@@ -16,6 +16,20 @@ The WeChat API from DataXAPI reads WeChat Official Account articles with their r
 | Search articles by keyword | [`wechat.posts.search`](https://dataxapi.com/apis/wechat/posts/search/?ref=gh-wechat-api) | $0.02 a call | [Read](https://dataxapi.com/guides/wechat-search-posts/) |
 | Find an account by name | [`wechat.accounts.search`](https://dataxapi.com/apis/wechat/accounts/search/?ref=gh-wechat-api) | $0.02 a call |  |
 | Videos of a Channels account | [`wechat_channels.users.videos.list`](https://dataxapi.com/apis/wechat_channels/users/videos/list/?ref=gh-wechat-api) | $0.02 a call | [Read](https://dataxapi.com/guides/wechat-channels-user-videos/) |
+
+## Let your AI use it: one command
+
+Works for Claude Code, Codex, Cursor and WorkBuddy. [Sign up](https://dataxapi.com/signin/?button=gh-wechat-api) (free trial, no card), install Node.js 20 or later, open the client once and quit it, then run:
+
+```bash
+npx -y dataxapi@latest connect
+```
+
+Check the code in your browser and approve. There is no key to copy. It backs up your config and adds only the DataXAPI entry; add `--undo` to remove it. Open the client again and ask:
+
+> List the latest articles of the Official Account 36氪, then read the newest one and tell me how many reads it has.
+
+Looking up endpoints and prices is free, so you can have it quote first. For other clients, see [manual setup](#use-it-in-claude-cursor-or-chatgpt-mcp).
 
 ## No code: export free on the site
 
@@ -145,7 +159,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 
 ## Use it in Claude, Cursor or ChatGPT (MCP)
 
-Claude Code:
+The one-command way is [above](#let-your-ai-use-it-one-command). To set it up by hand, get a key first. Claude Code:
 
 ```bash
 claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
@@ -168,7 +182,7 @@ Cursor, in `~/.cursor/mcp.json`:
 
 ChatGPT and Claude on the web or desktop: add a custom connector with the address `https://api.dataxapi.com/mcp` and sign in to DataXAPI when asked. No key to paste.
 
-Then ask in plain words, for example: "Find the last 20 articles of the Official Account 36氪 and list the five most read." Your AI can look up endpoints and prices free before it spends anything.
+Then ask in plain words, for example: "List the latest articles of the Official Account 36氪, then read the newest one and tell me how many reads it has." Your AI can look up endpoints and prices free before it spends anything.
 
 ## Questions
 

@@ -4,7 +4,7 @@
 
 用代码或 AI 取微信里的公开数据：按名字找公众号，取历史文章、全文 Markdown、阅读数和评论，查视频号作品、微信搜一搜结果和微信指数。34 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-wechat-api) Key 都能调，按次付费，$0.015 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
-[免费拿 Key：注册送 $0.10 试用，在这里最多 6 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-wechat-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) · [接进 AI（MCP）](#接进-aimcp)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
+[免费拿 Key：注册送 $0.10 试用，在这里最多 6 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-wechat-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
 ## 能用来做什么
 
@@ -18,6 +18,20 @@
 | 看文章下的精选评论 | [`wechat_mp.articles.comments.list`](https://dataxapi.com/zh/apis/wechat_mp/articles/comments/list/?ref=gh-wechat-api) | $0.02 一次 |  |
 | 取一个视频号的全部作品 | [`wechat_channels.users.videos.list`](https://dataxapi.com/zh/apis/wechat_channels/users/videos/list/?ref=gh-wechat-api) | $0.02 一次 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/wechat-channels-user-videos.md) |
 | 公众号转 RSS，更新推到飞书 | [`wechat_mp.accounts.articles.list`](https://dataxapi.com/zh/apis/wechat_mp/accounts/articles/list/?ref=gh-wechat-api) | $0.02 一次 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/wechat-to-rss-and-feishu.md) |
+
+## 让 AI 直接用：一条命令接好
+
+WorkBuddy、Claude Code、Codex、Cursor 都能这样接。[先注册](https://dataxapi.com/zh/signin/?button=gh-wechat-api)（免费试用，不用绑卡），电脑装好 Node.js 20 以上，把要接的客户端打开过一次再退出，然后在终端运行：
+
+```bash
+npx -y dataxapi@latest connect
+```
+
+核对浏览器里的验证码，点同意就接好了，不用复制 Key。它先备份原来的配置，只加 DataXAPI 这一项；想撤销，末尾加 `--undo`。重开客户端，直接说：
+
+> 列出公众号 36氪 最近的文章，再读最新一篇的全文和阅读数，总结它在讲什么
+
+查接口和价格免费，可以让它先报价再取。别的客户端看[手动配置](#接进-aimcp)。
 
 ## 不写代码：网页上先免费导出
 
@@ -157,7 +171,7 @@ AI 助手请直接调接口，跳过交互脚本。可以直接问 AI “用 Dat
 
 ## 接进 AI（MCP）
 
-Claude Code：
+一条命令接好的办法在[上面](#让-ai-直接用一条命令接好)。要自己配，先拿 Key。Claude Code：
 
 ```bash
 claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
@@ -178,7 +192,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 }
 ```
 
-接上以后直接用中文问，比如：取公众号 36氪 最近 20 篇文章，列出阅读数最高的 5 篇，再总结它们在讲什么。AI 花钱前可以先免费查接口和价格。也可以装成技能：`npx skills add data-x-api/skills`。
+接上以后直接用中文问，比如：列出公众号 36氪 最近的文章，再读最新一篇的全文和阅读数，总结它在讲什么。AI 花钱前可以先免费查接口和价格。也可以装成技能：`npx skills add data-x-api/skills`。
 
 ## 常见问题
 
