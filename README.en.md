@@ -2,9 +2,9 @@
 
 English | [简体中文](README.md)
 
-The WeChat API from DataXAPI reads WeChat Official Account articles with their reads, likes and comments, Channels (视频号) videos and accounts, WeChat Search and the WeChat Index as JSON. There are 34 endpoints from $0.015 a call, and you need no WeChat account, QR login or cookie. Errors are not charged.
+The WeChat API from DataXAPI reads WeChat Official Account articles with their reads, likes and comments, Channels (视频号) videos and accounts, WeChat Search and the WeChat Index as JSON. There are 35 endpoints from $0.012 a call, and you need no WeChat account, QR login or cookie. Errors are not charged.
 
-[Get a key](https://dataxapi.com/signin/?button=gh-wechat-api) ($0.10 of free trial credit, up to 6 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-wechat-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-wechat-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
+[Get a key](https://dataxapi.com/signin/?button=gh-wechat-api) ($0.10 of free trial credit, up to 8 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-wechat-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-wechat-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
 ## What you can do
 
@@ -101,7 +101,7 @@ Fields of each item: `id`, `url`, `type`, `title`, `text`, `published_at`, `auth
 
 Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
 
-## All 34 endpoints
+## All 35 endpoints
 
 ### Official Accounts (公众号)
 
@@ -118,6 +118,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 | [WeChat Official Account comment replies](https://dataxapi.com/apis/wechat_mp/comments/replies/list/?ref=gh-wechat-api) | Get the replies under one comment on a WeChat Official Account article, by the comment's ID and the article's link: text, replier, likes, time posted, IP location, which reply each answers. The first batch only; no further pages. | $0.02 a call | `wechat_mp.comments.replies.list` |
 | [WeChat Official Account name search](https://dataxapi.com/apis/wechat_mp/accounts/search/?ref=gh-wechat-api) | Find WeChat Official Accounts by name or keyword, closest first: original ID, WeChat ID, name, avatar, owner, and a third-party database's estimates of active followers, lead-article reads and likes, and articles a week (not official, possibly months old). Charged per account; limit sets how many (5 by default, at most 15). Needing the ID and not the estimates, wechat.accounts.search, charged per call, costs less. | $0.05635 an item, at most $0.84525 a call | `wechat_mp.accounts.search` |
 | [WeChat Official Account owner](https://dataxapi.com/apis/wechat_mp/accounts/owner/get/?ref=gh-wechat-api) | Get who a WeChat Official Account is registered to, by its original ID: the owner's name, type, registration number, country, verification status, kind and date, and the account's registration date and authorised third-party services. | $0.1 a call | `wechat_mp.accounts.owner.get` |
+| [WeChat Official Account 100k+ article ranking](https://dataxapi.com/apis/wechat_mp/articles/top_reads/list/?ref=gh-wechat-api) | Get up to 50 articles with 100,000+ reads for a category and day with summaries and engagement. | $0.012 a call | `wechat_mp.articles.top_reads.list` |
 
 ### WeChat Channels (视频号)
 
@@ -200,7 +201,7 @@ WeChat shows only "100k+" (10万+) above that point. It is recorded as 100001, a
 
 ### How do I collect WeChat Official Account data? Past articles, reads and comments in bulk
 
-4 ways: your own account's numbers are in the Official Account back end's analytics, and the official interface also serves only the accounts you run; other people's articles can be copied by hand, exported with an open-source tool, or read in bulk through a data API. With DataXAPI a page of about 10 of an account's past articles is $0.02, and an article's reads, likes, ‘wows’ and shares $0.02, with no WeChat or Official Account of yours. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
+4 ways: your own account's numbers are in the Official Account back end's analytics, and the official interface also serves only the accounts you run; other people's articles can be copied by hand, exported with an open-source tool, or read in bulk through a data API. With DataXAPI a page of about 10 of an account's past articles is $0.02, and an article's reads, likes, ‘wows’ and shares $0.02, with no WeChat or Official Account of yours. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/how-to-collect-wechat-official-account-data/?ref=gh-wechat-api
 
@@ -212,13 +213,13 @@ The whole answer: https://dataxapi.com/answers/wechat-official-account-data-apis
 
 ### Is there an API for a WeChat article's read count? Reads, likes, recommends and shares by its link
 
-1 call an article: wechat_mp.articles.metrics takes the article's long link and gives its reads, likes, recommends, shares, saves and comments as they are now, at $0.02 an article; it works on anyone's account, with no login. DataXAPI reads WeChat Official Accounts with 10 endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
+1 call an article: wechat_mp.articles.metrics takes the article's long link and gives its reads, likes, recommends, shares, saves and comments as they are now, at $0.02 an article; it works on anyone's account, with no login. DataXAPI reads WeChat Official Accounts with 10+ endpoints, from $0.012 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/wechat-article-read-count-api/?ref=gh-wechat-api
 
 ### WeChat MCP server: Official Accounts and Channels in Claude and Cursor
 
-DataXAPI's MCP server has 10 Official Account, 10+ Channels and 7 WeChat Search endpoints: articles in full with their reads and comments, Channels videos and comments, and WeChat Search results. In Claude, Cursor or ChatGPT you ask in a sentence, with no WeChat account of yours, from $0.02 a call. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
+DataXAPI's MCP server has 10+ Official Account, 10+ Channels and 7 WeChat Search endpoints: articles in full with their reads and comments, Channels videos and comments, and WeChat Search results. In Claude, Cursor or ChatGPT you ask in a sentence, with no WeChat account of yours, from $0.02 a call. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/wechat-mcp/?ref=gh-wechat-api
 
@@ -248,4 +249,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 567d45f03acc203c, price book 192; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 25282316053e765a, price book 196; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>

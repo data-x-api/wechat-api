@@ -2,9 +2,9 @@
 
 简体中文 | [English](README.en.md)
 
-用代码或 AI 取微信里的公开数据：按名字找公众号，取历史文章、全文 Markdown、阅读数和评论，查视频号作品、微信搜一搜结果和微信指数。34 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-wechat-api) Key 都能调，按次付费，$0.015 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+用代码或 AI 取微信里的公开数据：按名字找公众号，取历史文章、全文 Markdown、阅读数和评论，查视频号作品、微信搜一搜结果和微信指数。35 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-wechat-api) Key 都能调，按次付费，$0.012 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
-[免费拿 Key：注册送 $0.10 试用，在这里最多 6 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-wechat-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
+[免费拿 Key：注册送 $0.10 试用，在这里最多 8 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-wechat-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
 ## 能用来做什么
 
@@ -113,7 +113,7 @@ AI 助手请直接调接口，跳过交互脚本。可以直接问 AI “用 Dat
 
 每个接口都是同一种结构：列表在 `data.items`，单个在 `data.item`，下一页用 `page.next_cursor`，这次扣了多少在 `meta.billing.amount`，平台不给的字段为 `null` 并在 `meta.unavailable` 里写明。
 
-## 全部 34 个接口
+## 全部 35 个接口
 
 ### 公众号
 
@@ -130,6 +130,7 @@ AI 助手请直接调接口，跳过交互脚本。可以直接问 AI “用 Dat
 | [微信公众号评论回复](https://dataxapi.com/zh/apis/wechat_mp/comments/replies/list/?ref=gh-wechat-api) | 按评论编号和文章链接取公众号文章一条评论下面的回复：正文、回复者、点赞数、发布时间、IP 属地、回复的是哪一条。只给前面的一批，不翻页。 | $0.02 一次 | `wechat_mp.comments.replies.list` |
 | [微信公众号账号搜索](https://dataxapi.com/zh/apis/wechat_mp/accounts/search/?ref=gh-wechat-api) | 按名字或关键词找公众号，最像的排前面：原始编号、微信号、名称、头像、主体名称，和第三方数据库的预估活跃粉丝、头条平均阅读和点赞、每周发文数（估计值，非官方，可能滞后数月）。按条计费，limit 定条数（默认 5，最多 15）。只要编号不要估计值，用按次计费的 wechat.accounts.search 更省。 | 每条 $0.05635，一次最多 $0.84525 | `wechat_mp.accounts.search` |
 | [微信公众号主体信息](https://dataxapi.com/zh/apis/wechat_mp/accounts/owner/get/?ref=gh-wechat-api) | 按公众号原始编号取它的主体（背后的公司、机构或个人）：名称、类型、登记证照号码、国家或地区、认证状态、种类和日期，以及公众号的注册日期、授权过的第三方服务商。 | $0.1 一次 | `wechat_mp.accounts.owner.get` |
+| [微信公众号十万加爆款文章榜](https://dataxapi.com/zh/apis/wechat_mp/articles/top_reads/list/?ref=gh-wechat-api) | 取一个类目一天的十万加文章，最多 50 篇，含摘要、账号、点赞、在看、转发和原文入口，10w+ 表示阅读下限。 | $0.012 一次 | `wechat_mp.articles.top_reads.list` |
 
 ### 视频号
 
@@ -198,7 +199,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 公众号数据怎么采集？历史文章、阅读量、评论怎么批量获取
 
-4 种办法：自己号的数据在公众号后台的数据分析里看，官方接口也只给你自己运营的号；别人的文章可以手动复制、用开源导出工具，或者用数据接口批量取。用 DataXAPI，一个号的历史文章一页约 10 篇 $0.02，一篇文章的阅读、点赞、在看、分享 $0.02，不用你的微信和公众号。DataXAPI 有微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+4 种办法：自己号的数据在公众号后台的数据分析里看，官方接口也只给你自己运营的号；别人的文章可以手动复制、用开源导出工具，或者用数据接口批量取。用 DataXAPI，一个号的历史文章一页约 10 篇 $0.02，一篇文章的阅读、点赞、在看、分享 $0.02，不用你的微信和公众号。DataXAPI 有十几个微信公众号接口，一次 $0.012 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/how-to-collect-wechat-official-account-data/?ref=gh-wechat-api
 
@@ -210,25 +211,25 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 有没有能查公众号文章阅读数的接口？按链接取阅读、点赞、在看、分享
 
-1 次调用一篇：wechat_mp.articles.metrics 按文章长链接取这篇此刻的阅读、点赞、在看、分享、收藏、评论数，每篇 $0.02；别人的号也能查，不用登录。DataXAPI 有微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+1 次调用一篇：wechat_mp.articles.metrics 按文章长链接取这篇此刻的阅读、点赞、在看、分享、收藏、评论数，每篇 $0.02；别人的号也能查，不用登录。DataXAPI 有十几个微信公众号接口，一次 $0.012 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/wechat-article-read-count-api/?ref=gh-wechat-api
 
 ### 公众号、视频号 MCP：在 Claude、Cursor 里查微信数据
 
-DataXAPI 的 MCP 服务能读公众号文章全文、阅读数、评论，视频号作品和评论，以及微信搜一搜：公众号 10 个、视频号十几个、搜一搜 7 个接口。接进 Claude、Cursor 或 ChatGPT 后用一句话查，不用你的微信号，一次 $0.02 起。试用金 $0.1，按所选接口单价扣费，失败不收费。
+DataXAPI 的 MCP 服务能读公众号文章全文、阅读数、评论，视频号作品和评论，以及微信搜一搜：公众号十几个、视频号十几个、搜一搜 7 个接口。接进 Claude、Cursor 或 ChatGPT 后用一句话查，不用你的微信号，一次 $0.02 起。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/wechat-mcp/?ref=gh-wechat-api
 
 ### wewe-rss 失效了怎么办
 
-先看 wewe-rss 里账号的状态：显示“失效”就是微信读书登录掉了，要重新扫码。但它的仓库已在 2026 年 5 月 11 日归档，不会再修。不想继续维护，就改用数据接口读同样的号：不用微信读书账号，不用扫码，每个号查一次 $0.02。DataXAPI 有微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+先看 wewe-rss 里账号的状态：显示“失效”就是微信读书登录掉了，要重新扫码。但它的仓库已在 2026 年 5 月 11 日归档，不会再修。不想继续维护，就改用数据接口读同样的号：不用微信读书账号，不用扫码，每个号查一次 $0.02。DataXAPI 有十几个微信公众号接口，一次 $0.012 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/wewe-rss-not-working/?ref=gh-wechat-api
 
 ### 公众号背后是哪家公司？主体名称、认证、注册日期怎么查
 
-1 次调用：wechat_mp.accounts.owner.get 传公众号原始编号，$0.1，返回主体名称、类型（企业、政府、媒体、个人等）、统一社会信用代码等登记证照号码、国家或地区、认证状态和日期，以及公众号的注册日期。DataXAPI 有微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+1 次调用：wechat_mp.accounts.owner.get 传公众号原始编号，$0.1，返回主体名称、类型（企业、政府、媒体、个人等）、统一社会信用代码等登记证照号码、国家或地区、认证状态和日期，以及公众号的注册日期。DataXAPI 有十几个微信公众号接口，一次 $0.012 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/wechat-official-account-owner/?ref=gh-wechat-api
 
@@ -274,4 +275,4 @@ DataXAPI 的 MCP 服务能读公众号文章全文、阅读数、评论，视频
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 567d45f03acc203c、价格版本 192；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 25282316053e765a、价格版本 196；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
