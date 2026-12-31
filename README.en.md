@@ -118,7 +118,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 | [WeChat Official Account comment replies](https://dataxapi.com/apis/wechat_mp/comments/replies/list/?ref=gh-wechat-api) | Get the replies under one comment on a WeChat Official Account article, by the comment's ID and the article's link: text, replier, likes, time posted, IP location, which reply each answers. The first batch only; no further pages. | $0.02 a call | `wechat_mp.comments.replies.list` |
 | [WeChat Official Account name search](https://dataxapi.com/apis/wechat_mp/accounts/search/?ref=gh-wechat-api) | Find WeChat Official Accounts by name or keyword, closest first: original ID, WeChat ID, name, avatar, owner, and a third-party database's estimates of active followers, lead-article reads and likes, and articles a week (not official, possibly months old). Charged per account; limit sets how many (5 by default, at most 15). Needing the ID and not the estimates, wechat.accounts.search, charged per call, costs less. | $0.05635 an item, at most $0.84525 a call | `wechat_mp.accounts.search` |
 | [WeChat Official Account owner](https://dataxapi.com/apis/wechat_mp/accounts/owner/get/?ref=gh-wechat-api) | Get who a WeChat Official Account is registered to, by its original ID: the owner's name, type, registration number, country, verification status, kind and date, and the account's registration date and authorised third-party services. | $0.1 a call | `wechat_mp.accounts.owner.get` |
-| [WeChat Official Account 100k+ article ranking](https://dataxapi.com/apis/wechat_mp/articles/top_reads/list/?ref=gh-wechat-api) | Get up to 50 articles with 100,000+ reads for a category and day with summaries and engagement. | $0.012 a call | `wechat_mp.articles.top_reads.list` |
+| [WeChat Official Account 100k+ article ranking](https://dataxapi.com/apis/wechat_mp/articles/top_reads/list/?ref=gh-wechat-api) | Get up to 50 articles with 100,000+ reads for a category and day with summaries and engagement. Yesterday’s chart updates daily at 18:30 UTC+8. | $0.012 a call | `wechat_mp.articles.top_reads.list` |
 
 ### WeChat Channels (视频号)
 
@@ -249,4 +249,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 25282316053e765a, price book 196; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog d47997e3f68b38b0, price book 197; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-api) has the current ones.</sub>
