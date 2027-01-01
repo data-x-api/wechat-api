@@ -13,6 +13,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
+import re
+import shlex
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -56,11 +59,13 @@ def main() -> None:
         account_id = resolve(api, args.account)
     except ApiError as error:
         sys.exit(str(error))
+    complete = True
     for page in range(args.pages):
         try:
             answer = api.call("wechat_mp.accounts.articles.list", id=account_id, cursor=cursor, view="full")  # full 才带头条还是次条，价格一样
         except ApiError as error:
             print(f"第 {page + 1} 页没取到：{error}（出错不扣费，已取到的照常保存）", file=sys.stderr)
+            complete = False
             break
         for item in answer["data"]["items"]:
             ext = item.get("ext") or {}
@@ -81,6 +86,11 @@ def main() -> None:
         writer.writeheader()
         writer.writerows({k: cell(v) for k, v in row.items()} for row in rows)
     print(f"写好 {args.out}：{len(rows)} 篇，调用 {api.calls} 次，实际花费 ${api.charged}。")
+    if complete and rows and all(r["编号"] and r["发布时间"] for r in rows) and re.fullmatch(r"gh_[a-zA-Z0-9_]+", account_id):
+        index, page_price = Path(args.out), PRICE
+        path = shlex.quote(str(index.resolve())) if os.name != "nt" else '"' + str(index.resolve()) + '"'
+        print(f"下次只取新增文章目录：uvx social-media-monitor@1.1.1 only-new --from-export {path} {account_id} --yes")
+        print(f"一个号每天查一次，每次一页，30 天约 ${30 * page_price}。没有新文章也查一页 ${page_price}，多翻一页另计 ${page_price}。")
 
 
 if __name__ == "__main__":
