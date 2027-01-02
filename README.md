@@ -205,7 +205,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 公众号数据 API 有哪些？历史文章、全文、阅读数、评论都能取吗
 
-都能。微信官方接口只管你自己运营的号。DataXAPI 有公众号接口，一把 Key 就能读任意公开的公众号：历史文章、全文、阅读和点赞、评论和回复、账号资料和主体。试用金 $0.1，按所选接口单价扣费，失败不收费。
+都能。微信官方接口只管自己运营或获授权的公众号，读别人公众号的公开文章可以用第三方接口。用 DataXAPI 取历史目录每页 $0.02，取全文每篇 $0.02，查阅读数每次 $0.02，精选评论和回复分开取。DataXAPI 有十几个微信公众号接口，一次 $0.012 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/wechat-official-account-data-apis/?ref=gh-wechat-api
 
@@ -275,4 +275,4 @@ DataXAPI 的 MCP 服务能读公众号文章全文、阅读数、评论，视频
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 d47997e3f68b38b0、价格版本 197；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 b69f90945cac4a0f、价格版本 202；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-api) 为准。</sub>
